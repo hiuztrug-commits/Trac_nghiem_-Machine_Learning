@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz Pro — Trang chủ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>🧠 Quiz Pro</h1>
+      <p class="subtitle">Web trắc nghiệm có chấm điểm & báo câu sai</p>
+    </header>
+
+    <main>
+      <div class="card">
+        <h2>Bắt đầu làm bài</h2>
+        <p>Click nút bên dưới để vào bài trắc nghiệm.</p>
+        <a class="btn" href="{{ url_for('quiz') }}">Bắt đầu</a>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Made with Flask • Jinja2 • ❤️</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Làm bài trắc nghiệm</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>🧠 Quiz Pro</h1>
+      <p class="subtitle">Chọn đáp án cho mỗi câu</p>
+    </header>
+
+    <main>
+      <form class="card" action="{{ url_for('submit') }}" method="POST">
+        {% for q in questions %}
+          <div class="question-block">
+            <h3>Câu {{ loop.index }}. {{ q.question }}</h3>
+
+            <div class="choices">
+              {% for choice in q.choices %}
+                <label class="choice">
+                  <input type="radio" name="q_{{ q.id }}" value="{{ loop.index0 }}" required>
+                  <span>{{ choice }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+          <hr>
+        {% endfor %}
+
+        <button class="btn" type="submit">Nộp bài</button>
+      </form>
+    </main>
+
+    <footer class="footer">
+      <a href="{{ url_for('index') }}">⬅️ Về trang chủ</a>
+    </footer>
+  </div>
+</body>
+</html>

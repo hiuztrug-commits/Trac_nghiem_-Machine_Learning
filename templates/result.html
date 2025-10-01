@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kết quả</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>🎉 Kết quả</h1>
+      <p class="subtitle">Tổng hợp điểm & câu trả lời</p>
+    </header>
+
+    <main>
+      <div class="card">
+        <h2>Điểm số</h2>
+        <p><strong>Đúng:</strong> {{ correct }} / {{ total }}</p>
+        <p><strong>Sai:</strong> {{ wrong }} / {{ total }}</p>
+
+        {% if wrong_list and wrong_list|length > 0 %}
+          <div class="alert">
+            Câu sai: 
+            {% for wid in wrong_list %}
+              <span class="badge">Câu {{ loop.index if false else wid }}</span>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="success">Tuyệt vời! Bạn đã trả lời đúng tất cả 🎯</div>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Chi tiết từng câu</h2>
+        <ol class="detail-list">
+          {% for item in detailed %}
+            <li class="detail-item {% if item.is_correct %}correct{% else %}wrong{% endif %}">
+              <div class="qtitle">Câu {{ loop.index }}. {{ item.question }}</div>
+              <div class="qmeta">
+                <div><strong>Bạn chọn:</strong> 
+                  {% if item.picked is not none %}
+                    {{ item.choices[item.picked] }}
+                  {% else %}
+                    (bỏ trống)
+                  {% endif %}
+                </div>
+                <div><strong>Đáp án đúng:</strong> {{ item.choices[item.correct] }}</div>
+                <div>
+                  {% if item.is_correct %}
+                    ✅ Chính xác
+                  {% else %}
+                    ❌ Sai
+                  {% endif %}
+                </div>
+              </div>
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="{{ url_for('quiz') }}">Làm lại</a>
+        <a class="btn btn-secondary" href="{{ url_for('index') }}">Trang chủ</a>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Made with Flask • Jinja2 • ❤️</p>
+    </footer>
+  </div>
+</body>
+</html>
